@@ -2,6 +2,7 @@ import React from 'react'
 import Navbar from '../components/Navbar'
 import WelcomeSection from '../components/WelcomeSection'
 import NoteCard from '../components/NoteCard'
+import Footer from '../components/Footer'
 
 const Notes = () => {
   return (
@@ -9,6 +10,7 @@ const Notes = () => {
       <Navbar />
       <WelcomeSection />
       <NoteCard />
+      <Footer />
     </div>
   )
 }

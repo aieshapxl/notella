@@ -6,6 +6,7 @@ export const ContextProvider = ({ children }) => {
   // localStorage.clear()
   const [users, setUsers] = useState([])
   const [currentUser, setCurrentUser] = useState(null);
+  const [editingNote, setEditingNote] = useState(null);
   const [onClose, setOnClose] = useState(false)
   const [noteSaved, setNoteSaved] = useState(() => {
     const savedNotes = localStorage.getItem("notella-notes")
@@ -28,6 +29,8 @@ export const ContextProvider = ({ children }) => {
         setOnClose,
         noteSaved,
         setNoteSaved,
+        editingNote,
+        setEditingNote,
       }}
     >
       {children}

@@ -1,12 +1,41 @@
-# React + Vite
+# notella. ✿
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+a little corner for your thoughts, ideas, and everything in between.
 
-Currently, two official plugins are available:
+**notella** is a pastel-inspired notes application built with react. it provides a simple, cosy space to write down thoughts, organise ideas, and keep track of little things worth remembering.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+> **🚧 status: in development**  
+> notella is currently a work in progress. new features and improvements are being added as development continues.
 
-## Expanding the ESLint configuration
+## features
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- **create notes** — write and save your thoughts.
+- **edit notes** — update existing notes whenever you need.
+- **delete notes** — remove notes you no longer need.
+- **date tracking** — automatically record when a note is created.
+- **persistent storage** — keep notes saved using browser local storage.
+- **responsive interface** — a clean, pastel-inspired interface designed with tailwind css.
+
+## tech stack
+
+- **react** — component-based user interface.
+- **vite** — development environment and build tool.
+- **javascript** — application logic.
+- **tailwind css** — styling and responsive layouts.
+- **lucide react** — icons.
+- **react hook form** — form handling and validation.
+- **context api** — shared application state.
+- **local storage** — browser-based data persistence.
+
+## what's next?
+
+notella is still evolving. planned improvements include:
+
+- user authentication and account management.
+- improved note organisation and categorisation.
+- search and filtering functionality.
+- additional interface refinements.
+
+## a little note
+
+built with curiosity, creativity, and a love for making everyday things a little more delightful.

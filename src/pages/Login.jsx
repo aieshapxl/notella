@@ -2,8 +2,10 @@ import React, { useContext } from "react";
 import { Mail, Lock, Heart, Sparkles, AlertCircle } from "lucide-react";
 import { MyWebsite } from "../context/MyContext";
 import { useForm } from "react-hook-form";
+import { useNavigate } from "react-router-dom";
 
 const Login = ({ setIsLogin, setIsAuthenticated }) => {
+  const navigate = useNavigate()
   const { users, setCurrentUser } = useContext(MyWebsite);
 
   let {
@@ -25,6 +27,7 @@ const Login = ({ setIsLogin, setIsAuthenticated }) => {
     else {
       console.log("invalid email or password")
     }
+    navigate("/notes")
   };
 
   return (

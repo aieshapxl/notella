@@ -3,10 +3,16 @@ import { Heart, Pencil, Trash2, Pin } from "lucide-react";
 import { MyWebsite } from "../context/MyContext";
 
 const NoteCard = () => {
-  const { noteSaved, setNoteSaved } = useContext(MyWebsite)
+  const { noteSaved, setNoteSaved, setOnClose, setEditingNote } =
+    useContext(MyWebsite);
 
   const deleteNote = (index) => {
     setNoteSaved((prev) => prev.filter((_, i) => i !== index))
+  }
+
+  const editNote = (elem) => {
+    setEditingNote(elem)
+    setOnClose(true)
   }
   
   return (
@@ -41,11 +47,15 @@ const NoteCard = () => {
               <div className="mt-6 flex items-center justify-between border-t border-[#f3e9ed] pt-4">
                 <div className="flex items-center gap-1.5 text-xs text-[#b69eaa]">
                   <Heart size={13} />
-                  december 14, 2026
+                  {new Date(note.createdAt).toLocaleDateString("en-us", {
+                    month: "long",
+                    day: "numeric",
+                    year: "numeric"
+                  })}
                 </div>
 
                 <div className="flex items-center gap-2">
-                  <button className="flex h-8 w-8 items-center justify-center rounded-full bg-[#f2ebfa] text-[#987bb4] transition-all hover:bg-[#e7dcf5]">
+                  <button onClick={() => {editNote(note)}} className="flex h-8 w-8 items-center justify-center rounded-full bg-[#f2ebfa] text-[#987bb4] transition-all hover:bg-[#e7dcf5]">
                     <Pencil size={14} />
                   </button>
 

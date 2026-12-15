@@ -6,16 +6,29 @@ import { useForm } from "react-hook-form";
 
 const NoteForm = () => {
 
-  const { setOnClose, noteSaved, setNoteSaved } = useContext(MyWebsite);
+  const { setOnClose, setNoteSaved, setEditingNote, editingNote } = useContext(MyWebsite);
 
   const { handleSubmit, reset, register } = useForm()
 
   const noteFormSubmit = (newNote) => {
-    console.log("note saved");
-    console.log(newNote);
-    setNoteSaved((prev) => [...prev, newNote]);
+
+    if (editingNote) {
+      setNoteSaved((prev) => prev.map((note) => note.id === editingNote.id ? {...note, ...newNote} : note))
+    } else {
+      const newNoteID = {
+        ...newNote,
+        id: crypto.randomUUID(),
+        createdAt: new Date().toISOString()
+      }
+      setNoteSaved((prev) => [...prev, newNoteID]);
+    }
+
+    
+    // console.log("note saved");
+    // console.log(newNote);
     reset()
     setOnClose(false)
+    setEditingNote(null)
   };
 
 

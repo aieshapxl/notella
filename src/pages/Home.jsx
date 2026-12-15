@@ -8,7 +8,7 @@ import WelcomeSection from "../components/WelcomeSection";
 const Home = () => {
 
   const [isLogin, setIsLogin] = useState(true)
-  const [isAuthenticated, setIsAuthenticated] = useState(true)
+  const [isAuthenticated, setIsAuthenticated] = useState(false)
 
   if (isAuthenticated) {
     return <Notes />
